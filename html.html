@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الرواتب الذكية - تصميم أحمد جبار ريسان</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #059669;
+            --danger: #dc2626;
+            --background: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            font-size: 22px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0 10px 0;
+            background: #eff6ff;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group { display: flex; flex-direction: column; }
+
+        label {
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        select {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        button:active { transform: scale(0.98); }
+
+        .results-panel {
+            margin-top: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            display: none;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+        }
+
+        .res-header {
+            background: #1e293b;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .res-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .val { font-weight: bold; color: var(--text-main); }
+        .deduction { color: var(--danger); }
+        
+        .total-row {
+            background: #f0fdf4;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid var(--success);
+        }
+
+        .total-label { font-size: 18px; font-weight: bold; color: var(--success); }
+        .total-val { font-size: 22px; font-weight: 800; color: #064e3b; }
+
+        .footer-credit {
+            margin-top: 30px;
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .dev-box {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #1e293b;
+            color: #fff;
+            border-radius: 50px;
+            font-size: 13px;
+        }
+
+        .dev-box span { color: #60a5fa; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>حاسبة الرواتب الذكية</h2>
+
+        <div class="section-title">🏢 الدرجة والمرحلة</div>
+        <div class="grid">
+            <div class="form-group">
+                <label>الدرجة الوظيفية</label>
+                <select id="grade">
+                    <option value="1">الأولى</option><option value="2">الثانية</option>
+                    <option value="3">الثالثة</option><option value="4">الرابعة</option>
+                    <option value="5" selected>الخامسة</option><option value="6">السادسة</option>
+                    <option value="7">السابعة</option><option value="8">الثامنة</option>
+                    <option value="9">التاسعة</option><option value="10">العاشرة</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>المرحلة</label>
+                <select id="step">
+                    <script>for(let i=1; i<=11; i++) document.write(`<option value="${i}">${i}</option>`);</script>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-title">🎓 الشهادة والخطورة</div>
+        <div class="grid">
+            <div class="form-group">
+                <label>التحصيل الدراسي</label>
+                <select id="edu">
+                    <option value="1.0">دكتوراه (100%)</option>
+                    <option value="0.75">ماجستير (75%)</option>
+                    <option value="0.55">دبلوم عالي (55%)</option>
+                    <option value="0.45">بكالوريوس (45%)</option>
+                    <option value="0.35">دبلوم (35%)</option>
+                    <option value="0.25">إعدادية (25%)</option>
+                    <option value="0.15">بدون شهادة (15%)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>نسبة الخطورة (%)</label>
+                <select id="risk">
+                    <option value="0.20">20%</option>
+                    <option value="0.30">30%</option>
+                    <option value="0.50">50%</option>
+                    <option value="0.70">70%</option>
+                    <option value="0.80" selected>80%</option>
+                    <option value="1.00">100%</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-title">👨‍👩‍👦 الاجتماعية والنقل</div>
+        <div class="grid">
+            <div class="form-group">
+                <label>مخصصات الزوجية</label>
+                <select id="marr">
+                    <option value="0">لا يوجد</option>
+                    <option value="50000">يوجد (50,000)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>عدد الأطفال</label>
+                <select id="kids">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group" style="margin-top:12px;">
+            <label>مخصصات النقل (المنطقة)</label>
+            <select id="trans">
+                <option value="20000">مركز المحافظة (20,000)</option>
+                <option value="30000">مركز القضاء (30,000)</option>
+                <option value="40000">مركز الناحية (40,000)</option>
+                <option value="50000">المناطق الريفية (50,000)</option>
+                <option value="60000">المناطق النائية (60,000)</option>
+            </select>
+        </div>
+
+        <div class="form-group" style="margin-top:12px;">
+            <label>هل الزوج/الزوجة موظف/ة؟</label>
+            <select id="p_work">
+                <option value="no">لا (يستحق المخصصات)</option>
+                <option value="yes">نعم (يسقط الاستحقاق)</option>
+            </select>
+        </div>
+
+        <button onclick="calculate()">📊 احسب صافي الراتب</button>
+
+        <div id="results" class="results-panel">
+            <div class="res-header">تفاصيل الراتب المستحق</div>
+            <div class="res-body" id="resBody"></div>
+            <div class="total-row">
+                <div class="total-label">الصافي:</div>
+                <div class="total-val" id="rFinal">0 د.ع</div>
+            </div>
+        </div>
+
+        <div class="footer-credit">
+            <div class="dev-box">
+                تصميم وبرمجة: <span>أحمد جبار ريسان</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const table = {
+        1: [910, 930, 950, 970, 990, 1010, 1030, 1050, 1070, 1090, 1110],
+        2: [723, 740, 757, 774, 791, 808, 825, 842, 859, 876, 893],
+        3: [600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700],
+        4: [509, 517, 525, 533, 541, 549, 557, 565, 573, 581, 589],
+        5: [429, 435, 441, 447, 453, 459, 465, 471, 477, 483, 489],
+        6: [362, 368, 374, 380, 386, 392, 398, 404, 410, 416, 422],
+        7: [296, 302, 308, 314, 320, 326, 332, 338, 344, 350, 356],
+        8: [260, 263, 266, 269, 272, 275, 278, 281, 284, 287, 290],
+        9: [210, 213, 216, 219, 222, 225, 228, 231, 234, 237, 240],
+        10: [170, 173, 176, 179, 182, 185, 188, 191, 194, 197, 200]
+    };
+
+    function calculate() {
+        const grade = document.getElementById('grade').value;
+        const step = document.getElementById('step').value;
+        const nominal = table[grade][step-1] * 1000;
+        const edu = nominal * parseFloat(document.getElementById('edu').value);
+        const risk = nominal * parseFloat(document.getElementById('risk').value);
+        const trans = parseInt(document.getElementById('trans').value);
+        const isPartnerWorker = document.getElementById('p_work').value === 'yes';
+        const marr = isPartnerWorker ? 0 : parseInt(document.getElementById('marr').value);
+        const kids = isPartnerWorker ? 0 : (parseInt(document.getElementById('kids').value) * 10000);
+        const tax = nominal * 0.10;
+        const total = (nominal + edu + risk + trans + marr + kids) - tax;
+
+        let html = `
+            <div class="res-row"><span>الراتب الاسمي</span><span class="val">${nominal.toLocaleString()} د.ع</span></div>
+            <div class="res-row"><span>مخصصات الشهادة</span><span class="val">${edu.toLocaleString()} د.ع</span></div>
+            <div class="res-row"><span>مخصصات الخطورة</span><span class="val">${risk.toLocaleString()} د.ع</span></div>
+            <div class="res-row"><span>مخصصات الزوجية</span><span class="val">${marr.toLocaleString()} د.ع</span></div>
+            <div class="res-row"><span>مخصصات الأطفال</span><span class="val">${kids.toLocaleString()} د.ع</span></div>
+            <div class="res-row"><span>مخصصات النقل</span><span class="val">${trans.toLocaleString()} د.ع</span></div>
+            <div class="res-row"><span>توقيفات تقاعدية (10%)</span><span class="val deduction">-${tax.toLocaleString()} د.ع</span></div>
+        `;
+
+        document.getElementById('resBody').innerHTML = html;
+        document.getElementById('rFinal').innerText = total.toLocaleString() + " د.ع";
+        document.getElementById('results').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
